@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BDO Grotesk Variable";
+  src: url("/fonts/BDOGroteskVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "BDO Grotesk Variable", "IBM Plex Sans Arabic", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #0a0a0a;
+  --color-cream: #f4f2ed;
+  --color-accent: #db3903;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.5s ease-in-out infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+}
+
+html { scroll-behavior: smooth; background: #0a0a0a; }
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: #f4f2ed;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@layer base {
+  h1, h2, h3, p { margin: 0; font-weight: 400; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+}
+::selection { background: #db3903; color: #f4f2ed; }
+
+/* Arabic: the layout stays as designed, but text reads right-to-left
+   and tight Latin letter-spacing would break the joined letters. */
+html[lang="ar"] *:not(:lang(en)) { letter-spacing: 0 !important; }
+html[lang="ar"] :is(p, h2, h3, li, label, legend, textarea, input) { direction: rtl; }
+html[lang="ar"] .text-left { text-align: right; }
