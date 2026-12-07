@@ -1,6 +1,9 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ContactModal, WhatsAppIcon, sendToWhatsApp } from "../components/ContactModal";
 import { LANGS, Rich, useLang, useT } from "../i18n";
+
+/** Public files live under the site's base path (e.g. /Spaceproduction-final/ on GitHub Pages). */
+const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 import {
   AnimatePresence,
   motion,
@@ -24,36 +27,36 @@ const NAV = [
 // Brands with a logo file show the logo (tinted cream); the rest show their name as text.
 // keepShape: logos with lettering knocked out of a filled shape go grey instead of flat cream.
 const BRANDS: { name: string; logo?: string; size?: string; keepShape?: boolean }[] = [
-  { name: "Xiaomi", logo: "/images/brands/xiaomi.svg", size: "h-[44px] w-[44px]", keepShape: true },
-  { name: "Honor", logo: "/images/brands/honor.svg", size: "w-[112px]" },
-  { name: "Infinix", logo: "/images/brands/infinix.svg", size: "w-[112px]" },
-  { name: "Itel", logo: "/images/brands/itel.svg", size: "h-[42px]", keepShape: true },
-  { name: "Samsung", logo: "/images/brands/samsung.svg", size: "w-[124px]" },
-  { name: "Kieslect", logo: "/images/brands/kieslect.webp", size: "w-[124px]" },
+  { name: "Xiaomi", logo: asset("/images/brands/xiaomi.svg"), size: "h-[44px] w-[44px]", keepShape: true },
+  { name: "Honor", logo: asset("/images/brands/honor.svg"), size: "w-[112px]" },
+  { name: "Infinix", logo: asset("/images/brands/infinix.svg"), size: "w-[112px]" },
+  { name: "Itel", logo: asset("/images/brands/itel.svg"), size: "h-[42px]", keepShape: true },
+  { name: "Samsung", logo: asset("/images/brands/samsung.svg"), size: "w-[124px]" },
+  { name: "Kieslect", logo: asset("/images/brands/kieslect.webp"), size: "w-[124px]" },
   { name: "Soundpeats" },
-  { name: "Riversong", logo: "/images/brands/riversong.png", size: "w-[124px]" },
+  { name: "Riversong", logo: asset("/images/brands/riversong.png"), size: "w-[124px]" },
   { name: "Nyrix" }, { name: "MCI" }, { name: "Sicotel" }, { name: "Jad Pro Mat" },
   { name: "Luxe Harmony" }, { name: "Ma Clinique" }, { name: "Ranche Adarouche" },
   { name: "Gastromixte" }, { name: "Delta" },
 ];
 
 const WORK = [
-  { name: "Skyline", a: "Rooftop Fashion Film", b: "Fashion", y: "2026", vid: "/videos/work-rooftop.mp4" },
-  { name: "Horizon", a: "Modern Architecture Film", b: "Aerial / Drone", y: "2026", vid: "/videos/work-drone.mp4" },
-  { name: "Nocturne", a: "Portrait Series", b: "Brand Film", y: "2025", img: "/images/work-lumen-field-title-sequence.png", vid: "/videos/work-karama.mp4" },
+  { name: "Skyline", a: "Rooftop Fashion Film", b: "Fashion", y: "2026", vid: asset("/videos/work-rooftop.mp4") },
+  { name: "Horizon", a: "Modern Architecture Film", b: "Aerial / Drone", y: "2026", vid: asset("/videos/work-drone.mp4") },
+  { name: "Nocturne", a: "Portrait Series", b: "Brand Film", y: "2025", img: asset("/images/work-lumen-field-title-sequence.png"), vid: asset("/videos/work-karama.mp4") },
 ];
 
 const REELS = [
-  { vid: "/videos/reel-1.mp4", user: "@spaceproduction", cap: "Autumn drop — shot cold, graded warm.", c: ["48.2k", "612", "1.2k"] },
-  { vid: "/videos/reel-2.mp4", user: "@spaceproduction", cap: "Every step in macro, paced to linger.", c: ["27.1k", "480", "910"] },
-  { vid: "/videos/reel-3.mp4", user: "@spaceproduction", cap: "Under real starlight, no relight.", c: ["21.6k", "204", "540"] },
+  { vid: asset("/videos/reel-1.mp4"), user: "@spaceproduction", cap: "Autumn drop — shot cold, graded warm.", c: ["48.2k", "612", "1.2k"] },
+  { vid: asset("/videos/reel-2.mp4"), user: "@spaceproduction", cap: "Every step in macro, paced to linger.", c: ["27.1k", "480", "910"] },
+  { vid: asset("/videos/reel-3.mp4"), user: "@spaceproduction", cap: "Under real starlight, no relight.", c: ["21.6k", "204", "540"] },
 ];
 
 const SERVICES = [
-  { n: "01", t: "Production", d: "Commercials, brand films and documentaries — concept, crew, shoot and edit, handled end to end.", vids: ["/videos/service-1.mp4"], bg: "/images/gallery-1.png", rev: false },
-  { n: "02", t: "Short-form", d: "Reels, TikToks and Shorts built to stop the scroll. Hook in the first second, shot and cut for the feed.", vids: ["/videos/service-2.mp4", "/videos/service-2.mp4", "/videos/service-2.mp4"], bg: "/images/gallery-2.png", rev: true },
-  { n: "03", t: "Post & Colour", d: "Editing, colour grading and sound — footage finished to feel like film, with a look that carries the whole piece.", vids: ["/videos/service-3.mp4"], bg: "/images/gallery-3.png", rev: false },
-  { n: "04", t: "Motion & Titles", d: "Titles, logo animation and motion graphics that move with the edit — clean systems that scale across a full campaign.", vids: ["/videos/service-4.mp4"], bg: "/images/work-lumen-field-title-sequence.png", rev: true },
+  { n: "01", t: "Production", d: "Commercials, brand films and documentaries — concept, crew, shoot and edit, handled end to end.", vids: [asset("/videos/service-1.mp4")], bg: asset("/images/gallery-1.png"), rev: false },
+  { n: "02", t: "Short-form", d: "Reels, TikToks and Shorts built to stop the scroll. Hook in the first second, shot and cut for the feed.", vids: [asset("/videos/service-2.mp4"), asset("/videos/service-2.mp4"), asset("/videos/service-2.mp4")], bg: asset("/images/gallery-2.png"), rev: true },
+  { n: "03", t: "Post & Colour", d: "Editing, colour grading and sound — footage finished to feel like film, with a look that carries the whole piece.", vids: [asset("/videos/service-3.mp4")], bg: asset("/images/gallery-3.png"), rev: false },
+  { n: "04", t: "Motion & Titles", d: "Titles, logo animation and motion graphics that move with the edit — clean systems that scale across a full campaign.", vids: [asset("/videos/service-4.mp4")], bg: asset("/images/work-lumen-field-title-sequence.png"), rev: true },
 ];
 
 const CREDITS = [
@@ -68,9 +71,9 @@ const RATES = [
 ];
 
 const REVIEWS = [
-  { q1: "They deliver one cut, not options.", q2: "Ten episodes in, it’s still the right one. Unbelievable.", name: "Dana Kovac", role: "Showrunner — Skyline", img: "/images/gallery-1.png" },
-  { q1: "Retention beat our previous", q2: "by nineteen per cent. We stopped testing other studios.", name: "Sam Okafor", role: "Head of Brand — Horizon", img: "/images/gallery-2.png" },
-  { q1: "The grade alone was worth it.", q2: "Nobody believes the footage came from our cameras.", name: "Leila Fares", role: "Director — Nocturne", img: "/images/gallery-3.png" },
+  { q1: "They deliver one cut, not options.", q2: "Ten episodes in, it’s still the right one. Unbelievable.", name: "Dana Kovac", role: "Showrunner — Skyline", img: asset("/images/gallery-1.png") },
+  { q1: "Retention beat our previous", q2: "by nineteen per cent. We stopped testing other studios.", name: "Sam Okafor", role: "Head of Brand — Horizon", img: asset("/images/gallery-2.png") },
+  { q1: "The grade alone was worth it.", q2: "Nobody believes the footage came from our cameras.", name: "Leila Fares", role: "Director — Nocturne", img: asset("/images/gallery-3.png") },
 ];
 
 const SECTION = "relative z-10 bg-ink pt-8 min-[810px]:pt-10";
@@ -390,7 +393,7 @@ function Hero() {
     <section className="sticky top-0 z-0 h-screen w-full overflow-hidden bg-ink">
       {/* ===== HERO SECTION ===== */}
       <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
-        <img src="/images/hero-cameras.webp" alt={t("Two cinema cameras with lit lenses facing each other")} className="absolute inset-0 size-full object-cover object-[50%_45%]" />
+        <img src={asset("/images/hero-cameras.webp")} alt={t("Two cinema cameras with lit lenses facing each other")} className="absolute inset-0 size-full object-cover object-[50%_45%]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(14,20,22,0.35)_0%,rgba(14,20,22,0.5)_50%,rgba(14,20,22,0.92)_100%)] opacity-30" />
         <div className="absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(6,9,10,0)_36%,rgba(6,9,10,0.2)_100%)]" />
       </motion.div>
@@ -437,7 +440,7 @@ function Hero() {
             onClick={() => setContactOpen(true)}
             className="group flex h-[69px] cursor-pointer items-center gap-3 rounded-[14px] border border-cream/10 bg-ink/50 pr-[18px] text-left backdrop-blur-[14px] transition hover:border-cream/25 hover:bg-ink/70 min-[1200px]:w-[216px]"
           >
-            <img src="/images/about-portrait.png" alt="" className="h-[67px] w-[65px] rounded-l-[13px] object-cover" />
+            <img src={asset("/images/about-portrait.png")} alt="" className="h-[67px] w-[65px] rounded-l-[13px] object-cover" />
             <span className="flex flex-1 flex-col max-[809px]:gap-[6px]">
               <span className="text-[14px] leading-[16.8px] tracking-[-0.05em] text-cream">{t("Contact us")}</span>
               <span className="text-[12px] leading-[14.4px] tracking-[-0.05em] text-cream/60">{t("Chat on WhatsApp")}</span>
@@ -595,23 +598,23 @@ function Phone({ active }: { active: number }) {
         <div className="absolute left-1/2 top-[14px] h-7 w-[89px] -translate-x-1/2 rounded-full bg-[#050506]" />
         {/* top bar */}
         <div className="absolute inset-x-4 top-[52px] flex items-center justify-between">
-          <img src="/icons/icon-reel-plus.svg" alt="" className="size-6" />
+          <img src={asset("/icons/icon-reel-plus.svg")} alt="" className="size-6" />
           <div className="flex gap-4 text-[15px] font-semibold text-white/60">
             <span className="text-white/98">{t("Reels")}</span>
             <span>{t("Friends")}</span>
           </div>
-          <img src="/icons/icon-reel-sliders.svg" alt="" className="size-6" />
+          <img src={asset("/icons/icon-reel-sliders.svg")} alt="" className="size-6" />
         </div>
         {/* rail */}
         <div className="absolute right-4 top-[56%] flex flex-col items-center gap-5">
           {(["like", "comment", "share"] as const).map((n, k) => (
             <div key={n} className="flex flex-col items-center gap-1">
-              <img src={`/icons/icon-reel-${n}.svg`} alt="" className="size-7" />
+              <img src={asset(`/icons/icon-reel-${n}.svg`)} alt="" className="size-7" />
               <span className="text-[10px] font-medium text-white/85">{r.c[k]}</span>
             </div>
           ))}
-          <img src="/icons/icon-reel-bookmark.svg" alt="" className="size-7" />
-          <img src="/icons/icon-reel-more.svg" alt="" className="size-6" />
+          <img src={asset("/icons/icon-reel-bookmark.svg")} alt="" className="size-7" />
+          <img src={asset("/icons/icon-reel-more.svg")} alt="" className="size-6" />
         </div>
         <div className="absolute bottom-7 left-4 w-[234px]">
           <div className="text-[13px] font-semibold text-white/95">{r.user}</div>
@@ -757,8 +760,8 @@ function About() {
           <p className="mt-1 text-[17px] leading-[24.65px] tracking-[-0.05em] text-cream/60">{t("From concept to final grade, one team carries the whole production.")}</p>
         </div>
         <div className="relative mx-auto mt-20 w-[280px] min-[810px]:mt-[71px] max-w-full min-[1200px]:absolute min-[1200px]:left-0 min-[1200px]:top-[424px] min-[1200px]:mt-0">
-          <img src="/images/about-portrait.png" alt={t("Behind the scenes at SpaceProduction")} className="h-[373px] w-[280px] max-w-full object-cover" />
-          <img src="/images/about-signature.png" alt="" className="absolute -top-[53px] left-[100px] w-[217px] rotate-[14deg]" />
+          <img src={asset("/images/about-portrait.png")} alt={t("Behind the scenes at SpaceProduction")} className="h-[373px] w-[280px] max-w-full object-cover" />
+          <img src={asset("/images/about-signature.png")} alt="" className="absolute -top-[53px] left-[100px] w-[217px] rotate-[14deg]" />
           <div className="mt-3 flex items-center justify-between text-[11px] leading-[13.2px] tracking-[-0.05em] text-cream/30">
             <span className="flex items-center gap-2"><span className="size-[6px] rounded-full bg-accent" />spaceproduction_bts.mov</span>
             <span>4K · 24 FPS</span>
@@ -1044,7 +1047,7 @@ function Footer() {
           <g mask="url(#wm-mask)">
             <rect width="1131" height="150" fill="currentColor" opacity="0.18" />
             <foreignObject width="1131" height="150">
-              <LazyVideo src="/videos/hero-bg.mp4" className="block h-[150px] w-[1131px] object-cover" />
+              <LazyVideo src={asset("/videos/hero-bg.mp4")} className="block h-[150px] w-[1131px] object-cover" />
             </foreignObject>
           </g>
         </svg>
